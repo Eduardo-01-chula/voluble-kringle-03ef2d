@@ -1,0 +1,245 @@
+/* --- PALETA NOCTURNA Y PREMIUM --- */
+:root {
+  --bg-dark: #121212;         /* Negro profundo */
+  --envelope-black: #1a1a1a;   /* Negro carbón */
+  --envelope-accent: #2c2c2c;  /* Gris oscuro para bordes */
+  --letter-bg: #fffcf2;       /* Crema estilo papel antiguo */
+  --text-main: #1a1a1a;        /* Texto oscuro legible */
+  --gold: #d4af37;             /* Dorado para detalles */
+  --crimson: #8e0000;          /* Rojo elegante */
+  --shadow-glow: rgba(212, 175, 55, 0.3);
+}
+
+/* --- ESTRUCTURA --- */
+body { 
+  background: radial-gradient(circle, #e7baba 0%, var(--bg-dark) 100%);
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  margin: 0; 
+  font-family: 'Garamond', serif; 
+  overflow: hidden; 
+}
+
+/* --- CONTENEDOR (NEGRO Y ORO) --- */
+.envelope-wrapper { 
+  position: relative; 
+  width: 300px; 
+  height: 200px; 
+  background: var(--envelope-black); 
+  border-radius: 5px 5px 20px 20px; 
+  cursor: pointer; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px var(--shadow-glow);
+}
+
+/* El frente del sobre (lo que tapa la carta) */
+.envelope-wrapper::before { 
+  content: ""; 
+  position: absolute; 
+  z-index: 4; /* Subimos el nivel para que siempre tape la parte de abajo de la hoja */
+  border-top: 100px solid transparent; 
+  border-right: 150px solid #000000; 
+  border-bottom: 100px solid #000000; 
+  border-left: 150px solid #000000; 
+  border-radius: 20px 20px 40px 40px; 
+}
+
+/* La solapa (debe estar por encima de todo al inicio, pero bajar al abrir) */
+.flap { 
+  position: absolute; 
+  top: 0; 
+  border-left: 150px solid transparent; 
+  border-right: 150px solid transparent; 
+  border-top: 110px solid #736767; 
+  transform-origin: top; 
+  transition: transform 0.5s ease-in-out; 
+  z-index: 5; /* Tapando el corazón y la carta */
+}
+
+/* --- LA CARTA (ESTILO ELEGANTE) --- */
+.letter { 
+  position: absolute; 
+  bottom: 0; 
+  left: 10px; 
+  width: 280px; 
+  height: 180px; /* Tamaño base */
+  background: var(--letter-bg); 
+  z-index: 2; 
+  transition: transform 0.7s ease-in-out; 
+  padding: 15px; /* Reducimos un poco el padding */
+  box-sizing: border-box; 
+  border-radius: 15px; /* Bordes menos redondeados para que parezca papel */
+  border: 1px solid var(--gold);
+  
+  /* Alineación del contenido */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centra el texto verticalmente */
+  text-align: center;
+  overflow: hidden; /* Evita que el texto se salga si es mucho */
+}
+
+
+/* Estilo del texto para que quepa bien */
+.letter h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: var(--crimson);
+}
+
+.letter p {
+  margin: 4px 0;
+  font-size: 0.85rem; /* Tamaño ideal para que quepa todo */
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.letter strong {
+  color: var(--crimson);
+}
+
+.envelope-wrapper.open .flap { 
+  transform: rotateX(180deg); 
+  z-index: 1; /* Se esconde detrás de la carta */
+}
+
+.envelope-wrapper.open .letter { 
+  transform: translateY(-160px); /* Ajusta este número si quieres que se vea más o menos papel */
+  z-index: 3; /* Queda entre la solapa (1) y el frente del sobre (4) */
+}
+
+
+/* Corazón (Rojo sangre brillante) */
+.heart { 
+  position: absolute; 
+  top: 95px; 
+  left: 50%; 
+  transform: translate(-25%, -50%); 
+  width: 45px; 
+  height: 45px; 
+  background: #ff0000; 
+  z-index: 5; 
+  clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"); 
+    clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"); 
+
+  transition: 0.3s;
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+
+.envelope-wrapper.open .heart { 
+  opacity: 0; 
+}
+
+.instruccion { 
+  position: absolute; 
+  bottom: -45px; 
+  width: 100%; 
+  text-align: center; 
+  color: var(--bg-dark); 
+  font-weight: bold; 
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  transition: opacity 0.3s ease; /* Transición suave para que no desaparezca de golpe */
+  opacity: 1; /* Visible al principio */
+}
+
+/* ESTO ES LO NUEVO: Cuando el sobre tiene la clase 'open', la instrucción se oculta */
+.envelope-wrapper.open .instruccion { 
+  opacity: 0; 
+  pointer-events: none; /* Para que no se pueda tocar accidentalmente si queda algo de rastro */
+}
+.envelope-wrapper.open {
+  transform: translateY(50px); /* El sobre baja mientras la carta sube */
+}
+
+
+
+
+
+/* Contenedor para alinear sobre y rosa verticalmente */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 120px; /* Espacio entre el sobre y la rosa */
+}
+
+.rosa-container {
+    position: relative;
+    width: 400px; /* Tamaño grande */
+    height: 100px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+.tallo-premium {
+    width: 350px;
+    height: 6px;
+    background: linear-gradient(to right, #0a2b16, #1e5d2f);
+    border-radius: 10px;
+    position: relative;
+    transform: rotate(-2deg);
+}
+
+.flor-premium {
+    position: absolute;
+    right: -40px;
+    top: -45px;
+    width: 100px;
+    height: 85px;
+    background: var(--crimson);
+    border-radius: 50% 10% 50% 10%;
+    transform: rotate(20deg);
+    box-shadow: inset -15px 5px 30px #4a0000, 2px 2px 10px rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+/* Espiral interno de la flor */
+.flor-premium::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 40px;
+    border-top: 4px solid #5a0000;
+    border-radius: 50%;
+    top: 20px;
+    left: 15px;
+}
+
+.hoja-premium {
+    position: absolute;
+    width: 60px;
+    height: 25px;
+    background: linear-gradient(to bottom right, #1e5d2f, #0a2b16);
+    border-radius: 50% 0 50% 0;
+    top: -20px;
+    left: 100px;
+    transform: rotate(-25deg);
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+.hoja-premium.der {
+    left: 200px;
+    top: 5px;
+    transform: rotate(35deg);
+}
+
+/* Animación sutil de respiración */
+.rosa-container {
+    animation: flotarRosa 4s ease-in-out infinite;
+}
+
+@keyframes flotarRosa {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
